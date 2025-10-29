@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joynexa | Smart Celebration Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* --- Page-Specific Styling --- */
+    body {
+      background: linear-gradient(135deg, #fef6ff, #e0c3fc);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #7f00ff;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .planner-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #6a11cb;
+      font-size: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 500;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    button {
+      display: block;
+      margin: 2rem auto;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      color: white;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(106,17,203,0.5);
+    }
+
+    .results {
+      margin-top: 2rem;
+      background: #f7f0ff;
+      padding: 1.5rem;
+      border-radius: 15px;
+      display: none;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    .result-section {
+      margin-top: 1rem;
+    }
+
+    .result-section h3 {
+      color: #6a11cb;
+    }
+
+    .result-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .result-section ul li {
+      margin: 0.5rem 0;
+    }
+
+    .result-section a {
+      text-decoration: none;
+      color: #2575fc;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+  <header>🎉 Joynexa Celebration Planner</header>
+
+  <div class="planner-container">
+    <h2>Plan Your Perfect Celebration ✨</h2>
+
+    <label for="relation">Relation with the person:</label>
+    <select id="relation">
+      <option value="">Select...</option>
+      <option value="friend">Friend</option>
+      <option value="partner">Partner</option>
+      <option value="parent">Parent</option>
+      <option value="child">Child</option>
+    </select>
+
+    <label for="age">Age of the person:</label>
+    <input type="number" id="age" placeholder="Enter age" />
+
+    <label for="interest">Interests / Hobbies:</label>
+    <input type="text" id="interest" placeholder="e.g., Music, Travel, Art" />
+
+    <label for="location">Enter Your City:</label>
+    <input type="text" id="location" placeholder="e.g., Hyderabad" />
+
+    <button onclick="generateSuggestions()">Get Suggestions</button>
+
+    <div class="results" id="results">
+      <div class="result-section" id="giftSection">
+        <h3>🎁 Gift Suggestions</h3>
+        <ul id="giftList"></ul>
+      </div>
+
+      <div class="result-section" id="venueSection">
+        <h3>🏢 Nearby Venues</h3>
+        <ul id="venueList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateSuggestions() {
+      const relation = document.getElementById("relation").value;
+      const age = document.getElementById("age").value;
+      const interest = document.getElementById("interest").value;
+      const location = document.getElementById("location").value;
+      const results = document.getElementById("results");
+      const giftList = document.getElementById("giftList");
+      const venueList = document.getElementById("venueList");
+
+      if (!relation || !age || !interest || !location) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      // Gift links based on interests
+      let gifts = [
+        {name: "Customized Gifts", link: "https://www.amazon.in/s?k=customized+gifts"},
+        {name: "Myntra Fashion Gifts", link: "https://www.myntra.com/gifts"},
+        {name: "Flipkart Gift Hampers", link: "https://www.flipkart.com/search?q=gift+hamper"},
+        {name: "Amazon Gadgets", link: "https://www.amazon.in/s?k=gadgets+for+gifts"},
+        {name: "Handmade Art Pieces", link: "https://www.etsy.com/in-en/search?q=handmade+art+gifts"}
+      ];
+
+      // Venue links based on location
+      let venues = [
+        {name: "Party Halls", link: `https://www.google.com/maps/search/party+halls+in+${location}`},
+        {name: "Theatres", link: `https://www.google.com/maps/search/theatres+in+${location}`},
+        {name: "Restaurants", link: `https://www.google.com/maps/search/restaurants+in+${location}`}
+      ];
+
+      giftList.innerHTML = gifts
+        .map(g => `<li><a href="${g.link}" target="_blank">${g.name}</a></li>`)
+        .join("");
+
+      venueList.innerHTML = venues
+        .map(v => `<li><a href="${v.link}" target="_blank">${v.name}</a></li>`)
+        .join("");
+
+      results.style.display = "block";
+    }
+  </script>
+</body>
+</html>

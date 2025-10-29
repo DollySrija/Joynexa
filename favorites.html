@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Joynexa — Favorites</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand" onclick="location.href='index.html'">
+      <span class="logo-emoji">🎁</span>
+      <span class="logo">Joynexa</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="planner.html">Planner</a>
+      <a href="favorites.html" class="active">Favorites</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="themeToggle" class="btn-outline">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2>❤️ Your Favorites</h2>
+      <p class="small muted">Saved gift & venue suggestions (stored locally)</p>
+      <div id="favorites-list" class="cards"></div>
+      <div style="margin-top:12px">
+        <button class="btn ghost" id="clearFavBtn">Clear Favorites</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2025 Joynexa</div>
+  </footer>
+</body>
+</html>
